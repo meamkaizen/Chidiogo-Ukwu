@@ -238,7 +238,7 @@ footer{background:#10252d;color:var(--cr);padding:28px 0 calc(28px + env(safe-ar
 .spark .l{stroke-dasharray:1;stroke-dashoffset:1}.live .spark .l{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--e)}.spark .a,.spark circle{opacity:0;transition:opacity .6s 1.2s}.live .spark .a{opacity:.12}.live .spark circle{opacity:1}
 .coins i{transform:scale(0)}.live .coins i{transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.live .coins i:nth-child(2){transition-delay:.12s}.live .coins i:nth-child(3){transition-delay:.24s}.live .coins i:nth-child(4){transition-delay:.36s}
 /* life */
-.prog{position:fixed;left:0;top:0;width:100%;height:4px;z-index:130;background:var(--or);transform:scaleX(var(--p,0));transform-origin:left}
+.prog{position:fixed;left:0;top:0;width:100%;height:4px;z-index:130;background:var(--or);transform:scaleX(var(--p,0));transform-origin:left center}
 .stk{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:rotate(7deg) translateY(-9px)}}
 
 .fly{position:fixed;left:-90px;bottom:var(--y);z-index:600;width:64px;pointer-events:none;animation:fl 1.8s var(--e) both}@keyframes fl{to{transform:translate(125vw,-44vh) rotate(-14deg)}}
@@ -328,6 +328,287 @@ img[src$="oh-table-900.jpg"]{object-position:50% 24%}img[src$="py-2-800.jpg"]{ob
 .ft .ship{width:40px;height:40px;aspect-ratio:auto;rotate:0deg;box-shadow:0 8px 18px rgba(230,72,51,.4);background:var(--ob)}.ft .ship svg{width:20px}
 @media(max-width:760px){.orb{width:170px;height:84px}.ft-in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:4px;min-height:0}.ft-l{justify-items:center}.ft-r{justify-content:center}.mid{order:-1}}
 @media(prefers-reduced-motion:reduce){.ft,.ft-l b{animation:none!important}}
+
+/* ========== ENHANCED ANIMATIONS & COOL EFFECTS ========== */
+:root{
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --smooth:cubic-bezier(.22,1,.36,1);
+  --glow:0 0 40px rgba(230,72,51,.35);
+}
+/* Custom cursor */
+.cur,.cur-t{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+.cur{width:10px;height:10px;background:#E64833;transform:translate(-50%,-50%);transition:width .25s var(--spring),height .25s var(--spring),background .2s}
+.cur-t{width:42px;height:42px;border:1.5px solid rgba(230,72,51,.7);transform:translate(-50%,-50%);transition:width .4s var(--spring),height .4s var(--spring),border-color .25s,opacity .3s}
+body.has-cur .cur,body.has-cur .cur-t{opacity:1}
+body.has-cur .cur.grow{width:28px;height:28px;background:#FFB8A8}
+body.has-cur .cur-t.grow{width:64px;height:64px;border-color:#FFB8A8}
+@media(hover:none),(pointer:coarse){.cur,.cur-t{display:none!important}}
+
+/* Magnetic + glow buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.btn:hover::after{opacity:1}
+.btn--y{box-shadow:0 8px 24px rgba(230,72,51,.25)}
+.btn--y:hover{box-shadow:0 14px 32px rgba(230,72,51,.4),var(--glow)}
+.btn.mag{transition:transform .35s var(--spring),box-shadow .3s}
+
+/* 3D tilt cards */
+.wk,.sk,.card,.cap{transform-style:preserve-3d;perspective:1000px}
+.wk .wk-l,.wk .wk-s,.sk .in,.card .cb{transition:transform .4s var(--smooth)}
+.wk.tilt,.sk.tilt,.card.tilt{transition:transform .15s ease-out}
+
+/* Stronger portrait parallax + float */
+.frame{transition:transform .4s var(--smooth),box-shadow .5s}
+.glow{animation:glw 5s ease-in-out infinite alternate,pulseG 3s ease-in-out infinite}
+@keyframes pulseG{50%{filter:blur(36px);opacity:.9}}
+
+/* Heading shimmer */
+.huge,.d.huge{background:linear-gradient(105deg,var(--ot) 0%,var(--ot) 40%,#FFB8A8 50%,var(--ot) 60%,var(--ot) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 8s linear infinite}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.skl h2 .tag{background:none;-webkit-text-fill-color:initial;animation:none}
+.skl .t1{background:var(--sg)}.skl .t2{background:var(--or);color:#fff}.skl .t3{background:var(--cr)}
+
+/* Stat pop + shine */
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.live .stat{animation:popStat .7s var(--spring) both}
+@keyframes popStat{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
+
+/* Work cards enhanced hover */
+.wk{transition:transform .5s var(--spring),box-shadow .4s}
+.wk:hover{transform:translateY(-10px) scale(1.015);box-shadow:0 30px 60px rgba(23,49,59,.22)}
+.wk .peek{transition:all .55s var(--spring)}
+
+/* Skills cards float */
+.sk{transition:transform .5s var(--spring),box-shadow .4s}
+.sk:hover{transform:rotate(0) translateY(-12px) scale(1.02)!important;box-shadow:0 32px 50px rgba(0,0,0,.28)}
+
+/* Soft ambient orbs in hero */
+.hc::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(230,72,51,.18),transparent 70%);top:12%;right:8%;z-index:-1;animation:orbFloat 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orbFloat{to{transform:translate(-40px,30px) scale(1.15)}}
+
+/* Progress bar glow */
+.prog{box-shadow:0 0 12px rgba(230,72,51,.6);transition:transform .1s linear}
+
+/* Section entrance polish */
+.sec{opacity:1}
+.reveal{opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px);transition:opacity .9s var(--smooth),transform .9s var(--smooth),filter .9s var(--smooth)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* Ticket form polish */
+.tp{transition:transform .5s var(--spring),box-shadow .4s}
+.tp:hover{transform:rotate(0) translateY(-4px)}
+.shipped .stamp{animation:stampIn .6s var(--spring) both}
+@keyframes stampIn{from{opacity:0;transform:rotate(-14deg) scale(2.8)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+
+/* Chaos notes better feedback */
+.note{transition:left .8s var(--e),top .8s var(--e),transform .8s var(--e),background .4s,color .4s,box-shadow .3s}
+.note:hover{box-shadow:0 16px 28px rgba(0,0,0,.35);z-index:2}
+.board.sorted .note{animation:settle .6s var(--spring) both}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* Kind words deck deeper 3D */
+.qc{transition:transform .7s var(--spring),opacity .5s,box-shadow .4s}
+.qc[data-p="0"]:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 28px 50px rgba(23,49,59,.25)}
+
+/* Footer ship button pulse */
+.ft .ship{animation:pulseShip 3s ease-in-out infinite}
+@keyframes pulseShip{0%,100%{box-shadow:0 8px 18px rgba(230,72,51,.4)}50%{box-shadow:0 8px 28px rgba(230,72,51,.7),0 0 0 8px rgba(230,72,51,.15)}}
+
+/* Availability pulse */
+.avail i{animation:livePulse 2s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 10px transparent}}
+
+/* Smooth underline on nav */
+.hdr a.l{position:relative}
+.hdr a.l::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--smooth)}
+.hdr a.l:hover::after,.hdr a.l.on::after{transform:scaleX(1);transform-origin:left}
+
+/* Image hover lift */
+.pics img,.polas img,.bandimg img{transition:transform .8s var(--smooth),filter .5s}
+.p1:hover img,.pl2:hover img{transform:scale(1.04)}
+.bandimg:hover img{transform:scale(1.06)}
+
+/* ========== CSS SCROLL-DRIVEN ANIMATIONS (Baseline 2026) ========== */
+/* Recommended pattern: feature-detect → progressive enhancement */
+@supports (animation-timeline: view()) {
+
+  /* Shared keyframes */
+  @keyframes card-rise {
+    from { opacity: 0; transform: translateY(48px) scale(0.95); filter: blur(7px); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes head-in {
+    from { opacity: 0; transform: translateY(36px); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes job-in {
+    from { opacity: 0; transform: translateY(50px) scale(0.96); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes word-reveal {
+    from { opacity: 0.12; }
+    to   { opacity: 1; }
+  }
+  @keyframes pola-in {
+    from { opacity: 0; transform: translateY(40px) rotate(var(--r, 0deg)) scale(0.92); }
+    to   { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1); }
+  }
+  @keyframes cta-in {
+    from { opacity: 0; transform: translateY(32px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes prog-fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes hero-parallax {
+    from { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(18px); }
+    to   { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-18px); }
+  }
+  @keyframes gbar-reveal {
+    from { clip-path: inset(0 100% 0 0 round 99px); }
+    to   { clip-path: inset(0 0 0 0 round 99px); }
+  }
+  @keyframes tool-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* 1. Progress bar – pure CSS scroll timeline */
+  .prog {
+    transform-origin: left center;
+    animation: prog-fill linear both;
+    animation-timeline: scroll();
+  }
+
+  /* 2. Section heads */
+  .head {
+    animation: head-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  /* 3–5. Cards (work, results, skills) */
+  .wk,
+  .card,
+  .sk {
+    animation: card-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+  .card { animation-range: entry 5% cover 45%; }
+  .sk   { animation-range: entry 0% cover 40%; }
+
+  /* 6. Experience job cards */
+  .job {
+    animation: job-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+
+  /* 7. Statement line */
+  .stx .w,
+  .stx em,
+  .stx .pl {
+    animation: word-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  /* 8. Gallery polaroids (staggered via range) */
+  .pl2 {
+    animation: pola-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+  .pl2:nth-child(2) { animation-range: entry 8%  cover 55%; }
+  .pl2:nth-child(3) { animation-range: entry 16% cover 60%; }
+  .pl2:nth-child(4) { animation-range: entry 24% cover 65%; }
+
+  /* 9. CTAs */
+  .cta {
+    animation: cta-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  /* 10. Education + deck + chaos + speaking + contact */
+  .ed,
+  .deck,
+  .board,
+  .mk,
+  .spg,
+  .bandimg,
+  .tkf,
+  .tp {
+    animation: card-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+  .deck { animation-range: entry 0% cover 45%; }
+  .tkf,
+  .tp   { animation-range: entry 0% cover 38%; }
+
+  /* 11. Hero portrait parallax */
+  .hv .frame {
+    animation: hero-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  /* 12. Gantt bars */
+  .gb {
+    animation: gbar-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+
+  /* 13. Tools pills (staggered) */
+  .tools li {
+    animation: tool-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  .tools li:nth-child(2) { animation-range: entry 6%  cover 50%; }
+  .tools li:nth-child(3) { animation-range: entry 12% cover 55%; }
+  .tools li:nth-child(4) { animation-range: entry 18% cover 60%; }
+  .tools li:nth-child(5) { animation-range: entry 24% cover 65%; }
+  .tools li:nth-child(6) { animation-range: entry 30% cover 70%; }
+}
+
+/* Fallback for browsers without scroll-driven animations */
+@supports not (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    filter: blur(8px);
+    transition: opacity 0.9s var(--smooth), transform 0.9s var(--smooth), filter 0.9s var(--smooth);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Better reduced motion – disable everything motion-related */
+@media(prefers-reduced-motion:reduce){
+  .cur,.cur-t,.reveal,.stat::after,.huge,.d.huge,.ready .frame,.hc::after,.ft .ship,.avail i,
+  .prog,.head,.wk,.card,.sk,.job,.stx .w,.stx em,.stx .pl,.pl2,.cta,.ed,.deck,.board,.mk,
+  .spg,.bandimg,.tkf,.tp,.hv .frame,.gb,.tools li{
+    animation:none!important;
+    transition:none!important;
+  }
+  .reveal,.head,.wk,.card,.sk,.job,.pl2,.cta,.ed,.deck,.board,.mk,.spg,.bandimg,.tkf,.tp,.tools li{
+    opacity:1!important;
+    transform:none!important;
+    filter:none!important;
+  }
+  .prog{transform:scaleX(var(--p,0))!important} /* keep JS progress if needed */
+  .btn.mag{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -412,7 +693,8 @@ var mb=D.getElementById('mb'),nv=D.getElementById('nv'),hd=D.getElementById('hdr
 mb.addEventListener('click',function(){mb.setAttribute('aria-expanded',nv.classList.toggle('open'))});
 nv.addEventListener('click',function(e){if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 var L=[].slice.call(D.querySelectorAll('.hdr a.l')),SC=L.map(function(a){return D.querySelector(a.getAttribute('href'))});
-function act(){hd.classList.toggle('sc',scrollY>40);if(nw)nw.classList.toggle('show',scrollY>innerHeight*.55&&(!fz||fz.getBoundingClientRect().top>innerHeight-10));D.getElementById('prog').style.setProperty('--p',(scrollY/Math.max(1,D.documentElement.scrollHeight-innerHeight)).toFixed(4));var c=-1;SC.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=140)c=i});L.forEach(function(a,i){a.classList.toggle('on',i==c);if(i==c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+var SDA=CSS.supports&&CSS.supports('animation-timeline','view()');
+function act(){hd.classList.toggle('sc',scrollY>40);if(nw)nw.classList.toggle('show',scrollY>innerHeight*.55&&(!fz||fz.getBoundingClientRect().top>innerHeight-10));if(!SDA)D.getElementById('prog').style.setProperty('--p',(scrollY/Math.max(1,D.documentElement.scrollHeight-innerHeight)).toFixed(4));var c=-1;SC.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=140)c=i});L.forEach(function(a,i){a.classList.toggle('on',i==c);if(i==c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 /* Dots decoration */
   var dw=D.getElementById('dots');
   if(dw){for(var i=0;i<24;i++)dw.appendChild(D.createElement('i'))}
@@ -636,6 +918,76 @@ function burst(x,y){if(RM)return;var c=['#E64833','#90AEAD','#FBE9D0','#244855']
 D.addEventListener('click',function(e){var t=e.target.closest('.btn,.chips button,.note,.tools li,#mb,.td button,.wk,.ship');if(!t||RM)return;burst(e.clientX,e.clientY);t.classList.remove('pup');void t.offsetWidth;t.classList.add('pup')});
 D.querySelectorAll('.wk').forEach(function(w){function t(){w.setAttribute('aria-expanded',w.classList.toggle('open'))}w.addEventListener('click',function(e){if(!e.target.closest('a'))t()});w.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}})});
 D.querySelectorAll('.td button').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('done');D.getElementById('tdn').textContent=D.querySelectorAll('.td .done').length})});
+
+/* ========== NEW COOL EFFECTS ========== */
+/* Custom cursor */
+(function(){
+  if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var c=D.createElement('div'),t=D.createElement('div');
+  c.className='cur';t.className='cur-t';D.body.appendChild(c);D.body.appendChild(t);D.body.classList.add('has-cur');
+  var mx=0,my=0,tx=0,ty=0;
+  D.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px'});
+  function trail(){tx+=(mx-tx)*.18;ty+=(my-ty)*.18;t.style.left=tx+'px';t.style.top=ty+'px';requestAnimationFrame(trail)}trail();
+  var growSel='a,button,.btn,.wk,.sk,.card,.cap,.note,.tools li,.ib,.ship,.pf,.chips button';
+  D.addEventListener('pointerover',function(e){if(e.target.closest(growSel)){c.classList.add('grow');t.classList.add('grow')}});
+  D.addEventListener('pointerout',function(e){if(e.target.closest(growSel)){c.classList.remove('grow');t.classList.remove('grow')}});
+})();
+
+/* Magnetic buttons */
+(function(){
+  if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  D.querySelectorAll('.btn--y,.hcta,.cta .btn').forEach(function(b){
+    b.classList.add('mag');
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');
+      var dx=(x-r.width/2)*.22,dy=(y-r.height/2)*.28;
+      b.style.transform='translate('+dx+'px,'+dy+'px)';
+    });
+    b.addEventListener('pointerleave',function(){b.style.transform='';b.style.removeProperty('--mx');b.style.removeProperty('--my')});
+  });
+})();
+
+/* 3D tilt on cards */
+(function(){
+  if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  function tilt(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      var rx=(.5-y)*12,ry=(x-.5)*14;
+      el.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-8px) scale(1.02)';
+      el.classList.add('tilt');
+    });
+    el.addEventListener('pointerleave',function(){
+      el.style.transform='';el.classList.remove('tilt');
+    });
+  }
+  D.querySelectorAll('.wk,.sk,.card').forEach(tilt);
+})();
+
+/* Scroll reveal for major sections */
+(function(){
+  if(RM)return;
+  var targets=D.querySelectorAll('#about .abt,#results .bento,#work .wk,#experience .job,#skills .sk,#education .ed,#speaking .spg,#contact .tk,.cta,.deck,.board');
+  targets.forEach(function(el){el.classList.add('reveal')});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(function(t){io.observe(t)});
+  }else{targets.forEach(function(t){t.classList.add('in')})}
+})();
+
+/* Soft button glow tracking for non-magnetic */
+D.querySelectorAll('.btn:not(.mag)').forEach(function(b){
+  b.addEventListener('pointermove',function(e){
+    var r=b.getBoundingClientRect();
+    b.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    b.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
 })();
 </script>
 </body>
