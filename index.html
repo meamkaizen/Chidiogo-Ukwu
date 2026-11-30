@@ -291,6 +291,39 @@ picture{display:contents}
 .sr-only.skip:focus{position:fixed;left:12px;top:12px;z-index:900;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--cr);font-weight:700}
 
 .polas.two{columns:2;max-width:780px;margin-inline:auto}.polas.one{columns:1;max-width:420px;margin-inline:auto}
+
+/* ========== MOTION-STYLE FIELD GALLERY ========== */
+.g-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 clamp(18px,3vw,28px)}
+.g-arr{padding:9px 16px;border-radius:99px;background:rgba(23,49,59,.08);font:700 12px var(--b);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--e)}
+.g-arr:hover{background:rgba(23,49,59,.14);transform:translateY(-2px)}
+.g-arr.on{background:var(--gr);color:var(--cr)}
+.g-stage{position:relative;height:clamp(380px,58vw,560px);border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,rgba(23,49,59,.06),rgba(230,72,51,.05));perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.g-track{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.g-item{position:absolute;left:50%;top:50%;width:var(--gw,240px);height:var(--gh,320px);margin:-calc(var(--gh,320px)/2) 0 0 calc(var(--gw,240px)/-2);transform-style:preserve-3d;transform-origin:center center;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s,filter .5s;cursor:grab}
+.g-item:active{cursor:grabbing}
+.g-item.is-focus{z-index:10}
+.g-card{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:var(--pw);box-shadow:0 18px 40px rgba(23,49,59,.22);transform-style:preserve-3d;transition:box-shadow .4s}
+.g-item.is-focus .g-card{box-shadow:0 28px 60px rgba(23,49,59,.32),0 0 0 3px var(--or)}
+.g-card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.g-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(255,249,237,.94);font:700 13px/1.25 var(--b);letter-spacing:.02em;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.g-item.is-focus .g-cap{opacity:1;transform:none}
+.g-nav{position:absolute;top:50%;z-index:20;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(255,249,237,.92);color:var(--ink);font:400 28px/1 var(--b);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(23,49,59,.18);transition:transform .25s,background .2s;border:0}
+.g-nav:hover{transform:scale(1.08);background:#fff}
+.g-prev{left:14px}.g-next{right:14px}
+.g-dots{position:absolute;left:0;right:0;bottom:14px;z-index:15;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.g-dots i{width:8px;height:8px;border-radius:50%;background:rgba(23,49,59,.25);transition:background .3s,transform .3s}
+.g-dots i.on{background:var(--or);transform:scale(1.25)}
+.g-hint{margin-top:14px;text-align:center;font:700 13px var(--b);letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+@media(max-width:640px){
+  .g-stage{height:clamp(300px,70vw,420px)}
+  .g-nav{width:40px;height:40px;margin-top:-20px;font-size:22px}
+  .g-prev{left:8px}.g-next{right:8px}
+  .g-arr{padding:8px 12px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .g-item{transition:none!important}
+}
+
 img[src$="oh-table-900.jpg"]{object-position:50% 24%}img[src$="py-2-800.jpg"]{object-position:22% 40%}
 .pf img[src$="oh-table-900.jpg"],.pf img[src$="py-2-800.jpg"]{object-position:50% 50%}
 .bigstat[style*="oh-table"],.pl[style*="oh-table"]{background-position:50% 26%}.bigstat[style*="py-2"]{background-position:22% 40%}
@@ -639,7 +672,58 @@ body.has-cur .cur-t.grow{width:64px;height:64px;border-color:#FFB8A8}
     <div><h3>Need an ops lead who ships?</h3><p>On-site in Abuja or fully remote. Send a note and I’ll reply quickly.</p></div>
     <div class="cta-act"><a class="btn btn--y" href="mailto:ukwuchidiogograce@gmail.com">Email me</a><a class="btn btn--l" href="https://linkedin.com/in/chidiogoukwu">View LinkedIn</a></div>
   </div></section>
-<section class="sec gal" id="field" aria-labelledby="gal-h"><div class="wrap"><div class="head"><p class="hn">out of the spreadsheet ↓</p><h2 class="d huge" id="gal-h">In the field</h2><p>Operations is not only dashboards. Some days it is flyers, merch tables and event floors. Tap a photo to enlarge it.</p></div><ul class="polas"><li class="pl2" style="--r:-3deg"><button class="pf" type="button" data-full="images/oh-table-900.jpg" data-cap="Our Haven outreach table" aria-label="Enlarge photo: Our Haven outreach table"><picture><source type="image/webp" srcset="images/oh-table-900.webp"><img src="images/oh-table-900.jpg" alt="Woman setting out Our Haven flyers, tote bags and stickers on an outdoor table" loading="lazy" width="900" height="1200"></picture><span class="pc">Our Haven outreach table</span></button></li><li class="pl2" style="--r:2deg"><button class="pf" type="button" data-full="images/py-2-800.jpg" data-cap="Pyrich Group, event floor" aria-label="Enlarge photo: Pyrich Group, event floor"><picture><source type="image/webp" srcset="images/py-2-800.webp"><img src="images/py-2-800.jpg" alt="Woman in a red top speaking with a crowd at a Pyrich Group event" loading="lazy" width="797" height="544"></picture><span class="pc">Pyrich Group, event floor</span></button></li><li class="pl2" style="--r:-1.5deg"><button class="pf" type="button" data-full="images/oh-swing-900.jpg" data-cap="Out in the Our Haven tee" aria-label="Enlarge photo: Out in the Our Haven tee"><picture><source type="image/webp" srcset="images/oh-swing-900.webp"><img src="images/oh-swing-900.jpg" alt="Smiling woman in an Our Haven t-shirt and sunglasses on a yellow swing seat" loading="lazy" width="900" height="1200"></picture><span class="pc">Out in the Our Haven tee</span></button></li><li class="pl2" style="--r:-2.5deg"><button class="pf" type="button" data-full="images/py-1-800.jpg" data-cap="Pyrich Group event" aria-label="Enlarge photo: Pyrich Group event"><picture><source type="image/webp" srcset="images/py-1-800.webp"><img src="images/py-1-800.jpg" alt="Woman in a red top at a Pyrich Group event with a yellow motorbike behind her" loading="lazy" width="728" height="578"></picture><span class="pc">Pyrich Group event</span></button></li></ul></div></section>
+<section class="sec gal" id="field" aria-labelledby="gal-h">
+<div class="wrap">
+  <div class="head">
+    <p class="hn">out of the spreadsheet ↓</p>
+    <h2 class="d huge" id="gal-h">In the field</h2>
+    <p>Operations is not only dashboards. Some days it is flyers, merch tables and event floors. Scroll or drag the helix — it also drifts on its own.</p>
+  </div>
+
+  <div class="g-stage" id="gStage" aria-roledescription="carousel" aria-label="Field photos">
+    <div class="g-track" id="gTrack">
+      <article class="g-item" data-i="0" data-full="images/oh-table-900.jpg" data-cap="Our Haven outreach table" tabindex="0" role="group" aria-label="1 of 4: Our Haven outreach table">
+        <div class="g-card">
+          <picture>
+            <source type="image/webp" srcset="images/oh-table-900.webp">
+            <img src="images/oh-table-900.jpg" alt="Woman setting out Our Haven flyers, tote bags and stickers on an outdoor table" width="900" height="1200" loading="lazy" draggable="false">
+          </picture>
+          <span class="g-cap">Our Haven outreach table</span>
+        </div>
+      </article>
+      <article class="g-item" data-i="1" data-full="images/py-2-800.jpg" data-cap="Pyrich Group, event floor" tabindex="-1" role="group" aria-label="2 of 4: Pyrich Group, event floor">
+        <div class="g-card">
+          <picture>
+            <source type="image/webp" srcset="images/py-2-800.webp">
+            <img src="images/py-2-800.jpg" alt="Woman in a red top speaking with a crowd at a Pyrich Group event" width="797" height="544" loading="lazy" draggable="false">
+          </picture>
+          <span class="g-cap">Pyrich Group, event floor</span>
+        </div>
+      </article>
+      <article class="g-item" data-i="2" data-full="images/oh-swing-900.jpg" data-cap="Out in the Our Haven tee" tabindex="-1" role="group" aria-label="3 of 4: Out in the Our Haven tee">
+        <div class="g-card">
+          <picture>
+            <source type="image/webp" srcset="images/oh-swing-900.webp">
+            <img src="images/oh-swing-900.jpg" alt="Smiling woman in an Our Haven t-shirt and sunglasses on a yellow swing seat" width="900" height="1200" loading="lazy" draggable="false">
+          </picture>
+          <span class="g-cap">Out in the Our Haven tee</span>
+        </div>
+      </article>
+      <article class="g-item" data-i="3" data-full="images/py-1-800.jpg" data-cap="Pyrich Group event" tabindex="-1" role="group" aria-label="4 of 4: Pyrich Group event">
+        <div class="g-card">
+          <picture>
+            <source type="image/webp" srcset="images/py-1-800.webp">
+            <img src="images/py-1-800.jpg" alt="Woman in a red top at a Pyrich Group event with a yellow motorbike behind her" width="728" height="578" loading="lazy" draggable="false">
+          </picture>
+          <span class="g-cap">Pyrich Group event</span>
+        </div>
+      </article>
+    </div>
+    <div class="g-dots" id="gDots" aria-hidden="true"></div>
+  </div>
+  <p class="g-hint">Scroll · drag · click to enlarge</p>
+</div>
+</section>
 <section class="sec kw" id="kind-words" aria-labelledby="kw-h"><div class="wrap"><div class="head"><p class="hn">kind words ↓</p><h2 class="d huge" id="kw-h">Kind words</h2><p>What colleagues say. Tap the card to shuffle.</p></div>
 <!-- TEMPORARY PLACEHOLDER QUOTES: replace the text, name, role and company with real testimonials (with permission), then delete the "placeholder" tags. -->
 <div class="deck" id="deck"><figure class="qc" style="--c:#E64833;--f:#17313B"><span class="ph">placeholder</span><blockquote>Turned a messy process into something the whole team could follow. Deadlines stopped slipping.</blockquote><figcaption><i>N</i><span>Name Surname<small>Role, Company</small></span></figcaption></figure><figure class="qc" style="--c:#244855;--f:#FBE9D0"><span class="ph">placeholder</span><blockquote>Clear updates, calm under pressure, and the numbers always backed it up.</blockquote><figcaption><i>N</i><span>Name Surname<small>Role, Company</small></span></figcaption></figure><figure class="qc" style="--c:#90AEAD;--f:#17313B"><span class="ph">placeholder</span><blockquote>Brought engineering and product onto the same page, and kept them there.</blockquote><figcaption><i>N</i><span>Name Surname<small>Role, Company</small></span></figcaption></figure></div>
@@ -845,11 +929,11 @@ var qs=[].slice.call(D.querySelectorAll('.qc')),qi=0,qn=D.getElementById('qn'),q
 function qp(){qs.forEach(function(c,i){c.classList.add('nt');c.classList.remove('out');c.dataset.p=(i-qi+qs.length)%qs.length;c.setAttribute('aria-hidden',c.dataset.p!='0')});void D.body.offsetWidth;qs.forEach(function(c){c.classList.remove('nt')});if(qn)qn.textContent=(qi+1)+' / '+qs.length;qb=false}
 function qx(){if(qb||!qs.length)return;qb=true;qs[qi].classList.add('out');setTimeout(function(){qi=(qi+1)%qs.length;qp()},480)}
 if(qs.length){qp();D.getElementById('deck').addEventListener('click',qx);D.getElementById('qnext').addEventListener('click',qx)}
-var lb=D.getElementById('lb'),gl=[].slice.call(D.querySelectorAll('.pf')),gi=0;
-function go2(i){gi=(i+gl.length)%gl.length;var b=gl[gi],im=lb.querySelector('img');im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.querySelector('p').textContent=b.dataset.cap}
+var lb=D.getElementById('lb'),gl=[].slice.call(D.querySelectorAll('.g-item,.pf')),gi=0;
+function go2(i){if(!gl.length)return;gi=(i+gl.length)%gl.length;var b=gl[gi],im=lb.querySelector('img');im.src=b.dataset.full;im.alt=(b.querySelector('img')||{}).alt||'';lb.querySelector('p').textContent=b.dataset.cap||''}
 function lbo(i){go2(i);lb.classList.add('open');lb.querySelector('.lbx').focus()}
-function lbc(){lb.classList.remove('open');gl[gi].focus()}
-if(lb){gl.forEach(function(b,i){b.addEventListener('click',function(){lbo(i)})});lb.querySelector('.lbx').addEventListener('click',lbc);lb.querySelector('.p').addEventListener('click',function(){go2(gi-1)});lb.querySelector('.n').addEventListener('click',function(){go2(gi+1)});lb.addEventListener('click',function(e){if(e.target==lb)lbc()});
+function lbc(){lb.classList.remove('open');if(gl[gi])gl[gi].focus()}
+if(lb){gl.forEach(function(b,i){b.addEventListener('click',function(e){/* gallery handles its own click when present */ if(b.classList.contains('g-item'))return; lbo(i)})});lb.querySelector('.lbx').addEventListener('click',lbc);lb.querySelector('.p').addEventListener('click',function(){go2(gi-1)});lb.querySelector('.n').addEventListener('click',function(){go2(gi+1)});lb.addEventListener('click',function(e){if(e.target==lb)lbc()});
 D.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key=='Escape')lbc();if(e.key=='ArrowLeft')go2(gi-1);if(e.key=='ArrowRight')go2(gi+1)})}
 D.addEventListener('keydown',function(e){if(e.key=='Escape'&&nv.classList.contains('open')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()}});
 var rb=D.getElementById('recb'),rf=D.getElementById('recf');
@@ -988,6 +1072,178 @@ D.querySelectorAll('.btn:not(.mag)').forEach(function(b){
     b.style.setProperty('--my',(e.clientY-r.top)+'px');
   });
 });
+
+
+/* ========== FIELD GALLERY — helix only, auto + scroll ========== */
+(function(){
+  var stage = D.getElementById('gStage');
+  if(!stage) return;
+  var track = D.getElementById('gTrack');
+  var items = [].slice.call(track.querySelectorAll('.g-item'));
+  var N = items.length;
+  if(!N) return;
+  var dots = D.getElementById('gDots');
+  var idx = 0;
+  var dragging = false, startX = 0, lastX = 0, vel = 0;
+  var W = 0, IW = 240, IH = 320;
+  var autoTimer = null, paused = false;
+  var RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  items.forEach(function(_,i){
+    var d = D.createElement('i');
+    if(i===0) d.className='on';
+    dots.appendChild(d);
+  });
+  var dotEls = [].slice.call(dots.children);
+
+  function size(){
+    W = stage.clientWidth;
+    var isMob = W < 640;
+    IW = isMob ? Math.min(200, W*0.58) : Math.min(260, W*0.36);
+    IH = IW * 1.28;
+    stage.style.setProperty('--gw', IW+'px');
+    stage.style.setProperty('--gh', IH+'px');
+    layout();
+  }
+
+  function clamp(i){ return ((i % N) + N) % N; }
+
+  function layout(){
+    items.forEach(function(el, i){
+      var d = i - idx;
+      if(d > N/2) d -= N;
+      if(d < -N/2) d += N;
+      var abs = Math.abs(d);
+      // Helix
+      var radius = Math.max(IW * 1.15, 220);
+      var ang = d * (Math.PI * 2 / Math.max(N, 6));
+      var tx = Math.sin(ang) * radius;
+      var ty = d * (IH * 0.28);
+      var tz = Math.cos(ang) * radius - radius * 0.55;
+      var ry = ang * (180/Math.PI);
+      var sc = 1 - abs * 0.05;
+      var op = Math.max(0.32, 1 - abs * 0.22);
+      var z = 10 - abs;
+
+      el.style.zIndex = z;
+      el.style.opacity = op;
+      el.style.filter = abs > 1 ? 'blur(1px)' : '';
+      el.style.transform = 'translate3d('+tx+'px,'+ty+'px,'+tz+'px) rotateY('+ry+'deg) scale('+sc+')';
+      el.classList.toggle('is-focus', d === 0);
+      el.tabIndex = d === 0 ? 0 : -1;
+    });
+    dotEls.forEach(function(d,i){ d.classList.toggle('on', i===idx); });
+  }
+
+  function go(n){
+    idx = clamp(n);
+    layout();
+  }
+  function next(){ go(idx+1); }
+  function prev(){ go(idx-1); }
+
+  function startAuto(){
+    if(RM || autoTimer) return;
+    autoTimer = setInterval(function(){
+      if(!paused && !dragging) next();
+    }, 3200);
+  }
+  function stopAuto(){
+    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  // Pause auto when stage is off-screen or user interacts
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      paused = !es[0].isIntersecting;
+      if(paused) stopAuto(); else startAuto();
+    }, {threshold: 0.25}).observe(stage);
+  } else {
+    startAuto();
+  }
+
+  // Drag
+  function onDown(e){
+    if(e.button && e.button !== 0) return;
+    dragging = true;
+    paused = true;
+    startX = lastX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+    vel = 0;
+    try{ stage.setPointerCapture(e.pointerId); }catch(x){}
+  }
+  function onMove(e){
+    if(!dragging) return;
+    var x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+    lastX = x;
+    vel = x - startX;
+  }
+  function onUp(){
+    if(!dragging) return;
+    dragging = false;
+    if(Math.abs(vel) > 36){
+      if(vel < 0) next(); else prev();
+    }
+    setTimeout(function(){ paused = false; }, 1800);
+  }
+  stage.addEventListener('pointerdown', onDown);
+  stage.addEventListener('pointermove', onMove);
+  stage.addEventListener('pointerup', onUp);
+  stage.addEventListener('pointercancel', onUp);
+  stage.addEventListener('pointerleave', function(){ if(dragging) onUp(); });
+
+  // Wheel / trackpad
+  var wheelLock = 0;
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var now = performance.now();
+    if(now - wheelLock < 380) return;
+    wheelLock = now;
+    paused = true;
+    if(e.deltaY > 4 || e.deltaX > 4) next();
+    else if(e.deltaY < -4 || e.deltaX < -4) prev();
+    setTimeout(function(){ paused = false; }, 2000);
+  }, {passive:false});
+
+  // Keyboard
+  stage.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); paused=true; next(); setTimeout(function(){paused=false},2000); }
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); paused=true; prev(); setTimeout(function(){paused=false},2000); }
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openLb(items[idx]);
+    }
+  });
+
+  function openLb(el){
+    var lb = D.getElementById('lb');
+    if(!lb) return;
+    if(typeof lbo === 'function' && typeof gl !== 'undefined'){
+      var i = gl.indexOf(el);
+      if(i < 0) i = +el.dataset.i || 0;
+      lbo(i);
+      return;
+    }
+    var im = lb.querySelector('img');
+    im.src = el.dataset.full;
+    im.alt = (el.querySelector('img')||{}).alt || '';
+    lb.querySelector('p').textContent = el.dataset.cap || '';
+    lb.classList.add('open');
+    lb.querySelector('.lbx').focus();
+  }
+  items.forEach(function(el){
+    el.addEventListener('click', function(e){
+      if(Math.abs((e.clientX||0) - startX) > 14) return;
+      if(el.classList.contains('is-focus')) openLb(el);
+      else go(+el.dataset.i);
+    });
+  });
+
+  size();
+  addEventListener('resize', size);
+  go(0);
+  if(!RM) startAuto();
+})();
+
 })();
 </script>
 </body>
